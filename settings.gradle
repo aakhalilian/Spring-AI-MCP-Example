@@ -1,0 +1,4 @@
+rootProject.name = 'spring-ai-mcp'
+include 'mcp-client'
+include 'mcp-server'
+

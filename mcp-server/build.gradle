@@ -1,0 +1,18 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version "${springBootVersion}"
+    id 'io.spring.dependency-management' version "${springBootDependencyMangementVersion}"
+}
+
+dependencyManagement {
+    imports {
+        mavenBom "org.springframework.ai:spring-ai-bom:${springAiVersion}"
+    }
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    // Spring AI MCP Server with WebMVC (SSE support)
+    implementation "org.springframework.ai:spring-ai-starter-mcp-server-webmvc:${springAiVersion}"
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}

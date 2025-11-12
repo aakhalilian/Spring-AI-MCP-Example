@@ -1,0 +1,32 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: mcp-weather-server
+
+  ai:
+    mcp:
+      server:
+        # Server metadata
+        name: weather-server
+        version: 1.0.0
+        instructions: "Weather and travel information server providing real-time forecasts and recommendations"
+
+        # Server type: SYNC for synchronous operations
+        type: SYNC
+
+        # SSE endpoint configuration for HTTP-based MCP communication
+        sse-message-endpoint: /mcp/messages
+
+        # Enable all capabilities
+        capabilities:
+          tool: true
+          resource: false
+          prompt: false
+          completion: false
+
+logging:
+  level:
+    org.springframework.ai.mcp: DEBUG
+    com.example.mcpserver: INFO
